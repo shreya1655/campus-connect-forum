@@ -1,0 +1,790 @@
+:root {
+  --background: #f4f7fb;
+  --surface: #ffffff;
+  --surface-muted: #f8fafc;
+  --text: #172033;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --danger: #dc2626;
+  --online: #22c55e;
+  --offline: #94a3b8;
+  --shadow: 0 10px 30px rgba(15, 23, 42, 0.07);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+}
+
+.center-screen {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+/* Authentication */
+
+.auth-page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+  background:
+    radial-gradient(circle at top left, #c7d2fe, transparent 35%),
+    radial-gradient(circle at bottom right, #ddd6fe, transparent 35%),
+    var(--background);
+}
+
+.auth-card {
+  width: min(100%, 440px);
+  padding: 32px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.auth-brand {
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.auth-brand h1,
+.auth-card h2 {
+  margin-top: 0;
+}
+
+.auth-brand p,
+.auth-switch,
+.section-heading p,
+.sidebar-heading p {
+  color: var(--muted);
+}
+
+.auth-form {
+  display: grid;
+  gap: 16px;
+}
+
+.auth-form label {
+  display: grid;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--surface);
+  color: var(--text);
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.primary-button,
+.small-primary-button {
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: 700;
+  transition: 0.2s ease;
+}
+
+.primary-button {
+  padding: 12px 18px;
+}
+
+.small-primary-button {
+  padding: 10px 14px;
+}
+
+.primary-button:hover,
+.small-primary-button:hover {
+  background: var(--primary-dark);
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.auth-switch {
+  margin-bottom: 0;
+  text-align: center;
+}
+
+.auth-switch button,
+.text-button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.auth-switch button {
+  margin-left: 6px;
+}
+
+.error-message {
+  margin: 0;
+  color: var(--danger);
+  font-size: 14px;
+}
+
+/* Header and tabs */
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 20px max(24px, calc((100vw - 1180px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar h1 {
+  margin: 0;
+  font-size: 24px;
+}
+
+.topbar p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.topbar-user {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.topbar-user div {
+  display: grid;
+  text-align: right;
+}
+
+.topbar-user span {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.secondary-button {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.secondary-button:hover {
+  background: var(--surface-muted);
+}
+
+.tabbar {
+  display: flex;
+  gap: 8px;
+  padding: 14px max(24px, calc((100vw - 1180px) / 2));
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.tab {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.active-tab {
+  background: #eef2ff;
+  color: var(--primary);
+}
+
+.page-content {
+  width: min(1180px, calc(100% - 48px));
+  margin: 28px auto;
+}
+
+/* Forum */
+
+.forum-layout {
+  display: grid;
+  gap: 26px;
+}
+
+.create-post-card,
+.post-card,
+.empty-state {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.create-post-card {
+  padding: 22px;
+}
+
+.section-heading h2,
+.sidebar-heading h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.section-heading p,
+.sidebar-heading p {
+  margin: 6px 0 0;
+  font-size: 14px;
+}
+
+.feed-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.post-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.post-form button {
+  justify-self: start;
+}
+
+.posts-list {
+  display: grid;
+  gap: 14px;
+}
+
+.post-card {
+  padding: 20px;
+}
+
+.post-header,
+.comment-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.post-header h3 {
+  margin: 0;
+}
+
+.post-meta {
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.post-body {
+  margin: 18px 0;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
+.danger-text {
+  color: var(--danger);
+}
+
+.empty-state {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.empty-state h3 {
+  margin-top: 0;
+}
+
+.empty-state p,
+.muted-text {
+  color: var(--muted);
+}
+
+/* Comments */
+
+.comments-area {
+  margin-top: 16px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border);
+}
+
+.comments-area h4 {
+  margin: 0 0 10px;
+}
+
+.comments-list {
+  display: grid;
+  gap: 8px;
+}
+
+.comment-card {
+  padding: 12px;
+  border-radius: 10px;
+  background: var(--surface-muted);
+}
+
+.comment-card p {
+  margin: 7px 0 0;
+  line-height: 1.5;
+}
+
+.comment-header div {
+  display: grid;
+  gap: 2px;
+}
+
+.comment-header span {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.comment-form {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+/* Direct messages */
+
+.dm-layout {
+  display: grid;
+  min-height: 680px;
+  grid-template-columns: 300px 1fr;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.users-sidebar {
+  border-right: 1px solid var(--border);
+  background: var(--surface-muted);
+}
+
+.sidebar-heading {
+  padding: 18px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.sidebar-empty {
+  padding: 16px;
+  font-size: 14px;
+}
+
+.users-list {
+  display: grid;
+}
+
+.user-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: transparent;
+  text-align: left;
+}
+
+.user-row:hover,
+.selected-user {
+  background: #eef2ff;
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+}
+
+.online-dot {
+  background: var(--online);
+}
+
+.offline-dot {
+  background: var(--offline);
+}
+
+.user-details {
+  display: grid;
+  gap: 3px;
+  overflow: hidden;
+}
+
+.user-details strong,
+.user-details small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.user-details small {
+  color: var(--muted);
+}
+
+.chat-panel {
+  display: grid;
+  min-width: 0;
+  grid-template-rows: auto 1fr auto;
+}
+
+.chat-placeholder {
+  display: grid;
+  place-content: center;
+  padding: 30px;
+  text-align: center;
+}
+
+.chat-placeholder p,
+.chat-header p {
+  color: var(--muted);
+}
+
+.chat-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.chat-header h2,
+.chat-header p {
+  margin: 0;
+}
+
+.chat-header p {
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+.messages-container {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  overflow-y: auto;
+  padding: 18px;
+  background: #f8fafc;
+}
+
+.empty-chat {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  color: var(--muted);
+}
+
+.message-row {
+  display: flex;
+}
+
+.message-row-mine {
+  justify-content: flex-end;
+}
+
+.message-bubble {
+  max-width: min(72%, 520px);
+  padding: 10px 12px;
+  border-radius: 14px;
+}
+
+.message-bubble p {
+  margin: 0;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.message-bubble span {
+  display: block;
+  margin-top: 5px;
+  font-size: 10px;
+  opacity: 0.75;
+  text-align: right;
+}
+
+.my-message {
+  border-bottom-right-radius: 4px;
+  background: var(--primary);
+  color: white;
+}
+
+.received-message {
+  border: 1px solid var(--border);
+  border-bottom-left-radius: 4px;
+  background: var(--surface);
+}
+
+.message-form {
+  display: flex;
+  gap: 9px;
+  padding: 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+/* Mobile responsiveness */
+
+@media (max-width: 720px) {
+  .topbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .topbar-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar-user div {
+    text-align: left;
+  }
+
+  .page-content {
+    width: min(100% - 24px, 1180px);
+    margin: 14px auto;
+  }
+
+  .dm-layout {
+    min-height: 720px;
+    grid-template-columns: 130px 1fr;
+  }
+
+  .sidebar-heading {
+    padding: 12px;
+  }
+
+  .sidebar-heading h2 {
+    font-size: 15px;
+  }
+
+  .sidebar-heading p {
+    display: none;
+  }
+
+  .user-row {
+    padding: 12px 8px;
+  }
+
+  .user-details strong {
+    font-size: 12px;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+}
+@media (max-width: 720px) {
+  .topbar {
+    align-items: start;
+    flex-direction: column;
+  }
+
+  .topbar-user {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .topbar-user div {
+    text-align: left;
+  }
+
+  .page-content {
+    width: min(100% - 24px, 1180px);
+    margin: 14px auto;
+  }
+
+  .dm-layout {
+    min-height: 720px;
+    grid-template-columns: 130px 1fr;
+  }
+
+  .sidebar-heading {
+    padding: 12px;
+  }
+
+  .sidebar-heading h2 {
+    font-size: 15px;
+  }
+
+  .sidebar-heading p {
+    display: none;
+  }
+
+  .user-row {
+    padding: 12px 8px;
+  }
+
+  .user-details strong {
+    font-size: 12px;
+  }
+
+  .message-bubble {
+    max-width: 88%;
+  }
+}
+
+/* Paste the new discussion-page CSS below this line */
+
+.post-title-link {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.post-title-link:hover {
+  color: var(--primary);
+}
+
+.post-preview {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+.open-discussion-link,
+.back-link {
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.open-discussion-link:hover,
+.back-link:hover {
+  text-decoration: underline;
+}
+
+.discussion-page {
+  display: grid;
+  gap: 18px;
+}
+
+.discussion-main-card,
+.discussion-comments-card,
+.center-card {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.discussion-main-card h1 {
+  margin: 8px 0;
+  font-size: 28px;
+}
+
+.discussion-label {
+  margin: 0;
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.discussion-body {
+  margin: 22px 0 0;
+  line-height: 1.75;
+  white-space: pre-wrap;
+}
+
+.comments-page-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.comments-page-heading h2,
+.comments-page-heading p {
+  margin: 0;
+}
+
+.comments-page-heading p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.thread-comments-list {
+  display: grid;
+  gap: 10px;
+}
+
+.thread-comment-card {
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-muted);
+}
+
+.thread-comment-card p {
+  margin: 10px 0 0;
+  line-height: 1.55;
+  white-space: pre-wrap;
+}
+
+.thread-comment-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+
+.thread-comment-form button {
+  justify-self: start;
+}
+
+
